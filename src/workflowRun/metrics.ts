@@ -152,6 +152,7 @@ export const computeJobMetrics = (
       `conclusion:${job.conclusion}`,
       `status:${job.status}`,
       `runs_on:${joinRunsOn(job.labels)}`,
+      `runner_group_name:${job.runner_group_name ?? "N/A"}`,
     ]
     const distributionPointsTags = [
       ...getCommonDistibutionPointsTags(e),
@@ -159,6 +160,7 @@ export const computeJobMetrics = (
       `conclusion:${job.conclusion}`,
       `status:${job.status}`,
       `runs_on:${joinRunsOn(job.labels)}`,
+      `runner_group_name:${job.runner_group_name ?? "N/A"}`,
     ]
 
     series.push(
