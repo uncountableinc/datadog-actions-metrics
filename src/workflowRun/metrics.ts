@@ -177,7 +177,6 @@ export const computeJobMetrics = (
       `runs_on:${joinRunsOn(job.labels)}`,
       `runner_group_name:${job.runner_group_name ?? "N/A"}`,
     ]
-
     series.push(
       {
         host: 'github.com',
