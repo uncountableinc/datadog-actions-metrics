@@ -103,13 +103,21 @@ export const computeWorkflowRunMetrics = (e: WorkflowRunCompletedEvent, opts: Wo
   )
 
   const runStartedAt = unixTime(e.workflow_run.run_started_at)
+  const runCreatedAt = unixTime(e.workflow_run.created_at)
   const duration = updatedAt - runStartedAt
+  const queuedDuration = runStartedAt - runCreatedAt
   if (opts.preferDistributionWorkflowRunMetrics) {
     distributionPointsSeries.push({
       host: 'github.com',
       tags: distributionPointsTags,
       metric: 'github.actions.workflow_run.duration_second.distribution',
       points: [[updatedAt, [duration]]],
+    })
+    distributionPointsSeries.push({
+      host: 'github.com',
+      tags: distributionPointsTags,
+      metric: 'github.actions.workflow_run.queued_duration_second.distribution',
+      points: [[updatedAt, [queuedDuration]]],
     })
   } else {
     series.push({
@@ -118,6 +126,13 @@ export const computeWorkflowRunMetrics = (e: WorkflowRunCompletedEvent, opts: Wo
       metric: 'github.actions.workflow_run.duration_second',
       type: 'gauge',
       points: [[updatedAt, duration]],
+    })
+    series.push({
+      host: 'github.com',
+      tags,
+      metric: 'github.actions.workflow_run.queued_duration_second',
+      type: 'gauge',
+      points: [[updatedAt, queuedDuration]],
     })
   }
   return { series, distributionPointsSeries }
