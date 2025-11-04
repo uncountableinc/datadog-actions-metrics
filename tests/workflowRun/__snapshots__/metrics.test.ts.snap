@@ -27,6 +27,7 @@ exports[`computeJobMetrics 1`] = `
       "conclusion:success",
       "status:completed",
       "runs_on:bar,foo,self-hosted",
+      "runner_group_name:my runner group",
     ],
     "type": "count",
   },
@@ -55,6 +56,7 @@ exports[`computeJobMetrics 1`] = `
       "conclusion:success",
       "status:completed",
       "runs_on:bar,foo,self-hosted",
+      "runner_group_name:my runner group",
     ],
     "type": "count",
   },
@@ -83,6 +85,7 @@ exports[`computeJobMetrics 1`] = `
       "conclusion:success",
       "status:completed",
       "runs_on:bar,foo,self-hosted",
+      "runner_group_name:my runner group",
     ],
     "type": "gauge",
   },
@@ -111,6 +114,7 @@ exports[`computeJobMetrics 1`] = `
       "conclusion:success",
       "status:completed",
       "runs_on:bar,foo,self-hosted",
+      "runner_group_name:my runner group",
     ],
     "type": "gauge",
   },
@@ -139,6 +143,7 @@ exports[`computeJobMetrics 1`] = `
       "conclusion:success",
       "status:completed",
       "runs_on:bar,foo,self-hosted",
+      "runner_group_name:my runner group",
     ],
   },
 ]
@@ -1398,6 +1403,30 @@ exports[`computeWorkflowRunMetrics 1`] = `
     {
       "host": "github.com",
       "metric": "github.actions.workflow_run.duration_second",
+      "points": [
+        [
+          1639683442,
+          0,
+        ],
+      ],
+      "tags": [
+        "repository_owner:octo-org",
+        "repository_name:octo-repo",
+        "workflow_id:1589141559",
+        "workflow_name:Manually triggered workflow",
+        "run_attempt:1",
+        "event:workflow_dispatch",
+        "sender:Codertocat",
+        "sender_type:User",
+        "branch:main",
+        "default_branch:true",
+        "conclusion:null",
+      ],
+      "type": "gauge",
+    },
+    {
+      "host": "github.com",
+      "metric": "github.actions.workflow_run.queued_duration_second",
       "points": [
         [
           1639683442,
